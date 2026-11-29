@@ -1,3 +1,4 @@
+import hashlib
 import importlib.util
 import json
 import posixpath
@@ -49,8 +50,24 @@ class PackageTests(unittest.TestCase):
                     self.assertTrue((installed / "plugin.json").is_file())
                     self.assertTrue((installed / "readme/README_zh_Hans.md").is_file())
 
+    def test_acemusic_release_contains_one_versioned_archive_and_checksum(self):
+        repository = "https://github.com/AceDataCloud/LibreChatPlugins"
+        plugin_name = "acemusic-by-acedatacloud"
+        with tempfile.TemporaryDirectory() as temporary:
+            output = Path(temporary)
+            archive, = packer.build_packages(output, service_slug="acemusic")
+            self.assertEqual(archive.name, f"{plugin_name}-0.1.1.zip")
+            self.assertEqual({path.name for path in output.iterdir()}, {archive.name, "SHA256SUMS"})
+            digest = hashlib.sha256(archive.read_bytes()).hexdigest()
+            self.assertEqual((output / "SHA256SUMS").read_text(), f"{digest}  {archive.name}\n")
+            with zipfile.ZipFile(archive) as bundle:
+                manifest = json.loads(bundle.read(f"{plugin_name}/plugin.json"))
+                self.assertEqual(manifest["version"], "0.1.1")
+                guide = bundle.read(f"{plugin_name}/GUIDE.md").decode()
+                self.assertIn(f"{repository}/tree/v0.1.1/plugins/acemusic", guide)
+                self.assertIn(f"{repository}/releases/tag/v0.1.0", guide)
+
     def test_builds_are_reproducible_and_checksums_match(self):
-        import hashlib
         with tempfile.TemporaryDirectory() as first, tempfile.TemporaryDirectory() as second:
             left = packer.build_packages(first)
             right = packer.build_packages(second)

@@ -1,4 +1,5 @@
 """Build self-contained, deterministic one-service LibreChat release archives."""
+import argparse
 import hashlib
 import json
 import re
@@ -61,11 +62,17 @@ def package_contents(service, source_root=ROOT):
     return manifest, contents
 
 
-def build_packages(output, source_root=ROOT):
+def build_packages(output, source_root=ROOT, *, service_slug=None):
+    services = json.loads((source_root / "services.json").read_text())
+    if service_slug is not None:
+        services = [service for service in services if service["slug"] == service_slug]
+        if not services:
+            raise ValueError(f"Unknown service: {service_slug}")
+
     output = Path(output)
     output.mkdir(parents=True, exist_ok=True)
     artifacts = []
-    for service in json.loads((source_root / "services.json").read_text()):
+    for service in services:
         manifest, contents = package_contents(service, source_root)
         name, version = manifest["name"], manifest["version"]
         archive = output / f"{name}-{version}.zip"
@@ -85,5 +92,13 @@ def build_packages(output, source_root=ROOT):
 
 
 if __name__ == "__main__":
-    for artifact in build_packages(ROOT / "dist"):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--service", help="Build only this service slug")
+    parser.add_argument("--output", type=Path, default=ROOT / "dist")
+    args = parser.parse_args()
+    try:
+        artifacts = build_packages(args.output, service_slug=args.service)
+    except ValueError as error:
+        parser.error(str(error))
+    for artifact in artifacts:
         print(artifact.name)
