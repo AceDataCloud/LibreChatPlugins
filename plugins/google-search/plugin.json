@@ -1,0 +1,21 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "google-search-by-acedatacloud",
+  "version": "0.1.2",
+  "description": "Search the public web with Google and control result country and language.",
+  "author": {
+    "name": "Ace Data Cloud",
+    "email": "dev@acedata.cloud",
+    "url": "https://acedata.cloud"
+  },
+  "homepage": "https://github.com/AceDataCloud/LibreChatPlugins/tree/main/plugins/google-search",
+  "repository": "https://github.com/AceDataCloud/LibreChatPlugins",
+  "license": "MIT",
+  "keywords": [
+    "google search",
+    "serp",
+    "web search",
+    "librechat",
+    "acedatacloud"
+  ]
+}

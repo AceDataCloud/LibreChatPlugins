@@ -33,6 +33,12 @@ Replace `suno` with another service slug to install it separately. The installer
 
 This requires a LibreChat version implementing [Agent Plugins](https://www.librechat.ai/docs/features/agent_plugins); the format is experimental. A successful archive copy does not prove the current released host supports it. Upstream parser validation and runtime installation are separate evidence.
 
+## Additional product candidates
+
+Veo, Google Search, Seedream, and Wan have their own author candidate folders and v0.1.2 manifests. From a reviewed checkout, use `python3 scripts/install.py <service-slug> --plugin-dir /path/to/LibreChat/plugin`. The four slugs are `veo`, `google-search`, `seedream`, and `wan`.
+
+Google Search returns results directly. The three media plugins retain the original task ID for lookup. Each package includes its own product artwork, Skill, and hosted MCP endpoint. Follow the author's release page for future published ZIPs. [LibreChat Agent Plugins](https://www.librechat.ai/docs/features/agent_plugins) · [GitHub Releases](https://github.com/AceDataCloud/LibreChatPlugins/releases)
+
 ## 2. Register/sign in and check service access
 
 Open [Ace Data Cloud → Applications](https://platform.acedata.cloud/console/applications?utm_source=librechat&utm_medium=referral&utm_campaign=evergreen&utm_content=plugins_readme_api_key). Register or sign in. Find **General application**. Review the selected service, current prices and balance. A General key accesses services your account is entitled to use; a service-specific key is limited to that service.
