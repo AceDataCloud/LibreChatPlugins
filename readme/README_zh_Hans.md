@@ -14,6 +14,12 @@ python3 scripts/install.py suno --plugin-dir /path/to/LibreChat/plugin
 
 可分别换成 `seedance`、`happyhorse`、`gpt-image`、`nano-banana`。插件目录要挂载到 LibreChat 的 `/app/plugin`，保留已有挂载，重启该独立实例。只安装选择的服务，不必安装合集。随后用户在本实例 MCP/Skills 工具目录搜索服务名称。实验性格式必须与宿主版本相符；文件复制成功不等于已安装运行。
 
+### 升级已安装的服务
+
+先用 `SHA256SUMS` 核对新版 ZIP，再停止 LibreChat。将旧服务目录移到扫描目录之外备份。扫描目录为 `plugin/` 或 `DEPLOYMENT_PLUGINS_DIR` 配置的路径。LibreChat 会扫描其中每个一级子目录。同名备份如果先被加载，新包会被跳过。
+
+把新版解压到原服务目录，并保留独立的插件数据目录和实例配置。重启 LibreChat，确认插件版本已升级且 MCP 服务名称与原来一致。将备份留在扫描目录之外，便于回退。
+
 ## 2. 注册、登录并获取正确 Key
 
 打开 [Ace Applications](https://platform.acedata.cloud/console/applications?utm_source=librechat&utm_medium=referral&utm_campaign=evergreen&utm_content=plugins_zh_api_key)，注册或登录。找到 **General application**。检查服务权限、[当前价格](https://platform.acedata.cloud/models?utm_source=librechat&utm_medium=referral&utm_campaign=evergreen&utm_content=plugins_zh_pricing)与余额。

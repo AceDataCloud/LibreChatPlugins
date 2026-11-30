@@ -39,6 +39,12 @@ Veo, Google Search, Seedream, and Wan have their own author candidate folders an
 
 Google Search returns results directly. The three media plugins retain the original task ID for lookup. Each package includes its own product artwork, Skill, and hosted MCP endpoint. Follow the author's release page for future published ZIPs. [LibreChat Agent Plugins](https://www.librechat.ai/docs/features/agent_plugins) · [GitHub Releases](https://github.com/AceDataCloud/LibreChatPlugins/releases)
 
+### Upgrade an installed service
+
+Verify the replacement ZIP against its `SHA256SUMS` and stop LibreChat. Move the previous service directory to a backup location outside `plugin/` or the directory configured by `DEPLOYMENT_PLUGINS_DIR`. LibreChat scans every immediate child in that directory. A backup with the same manifest name can be loaded first and cause the new package to be skipped.
+
+Extract the replacement into the original service directory and keep the separate plugin data directory and instance configuration. Restart LibreChat and check the new manifest version and the existing MCP server name. Keep the backup outside the scan directory for rollback.
+
 ## 2. Register/sign in and check service access
 
 Open [Ace Data Cloud → Applications](https://platform.acedata.cloud/console/applications?utm_source=librechat&utm_medium=referral&utm_campaign=evergreen&utm_content=plugins_readme_api_key). Register or sign in. Find **General application**. Review the selected service, current prices and balance. A General key accesses services your account is entitled to use; a service-specific key is limited to that service.
