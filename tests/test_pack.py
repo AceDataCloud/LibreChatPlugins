@@ -1,3 +1,4 @@
+import hashlib
 import importlib.util
 import json
 import posixpath
@@ -49,8 +50,24 @@ class PackageTests(unittest.TestCase):
                     self.assertTrue((installed / "plugin.json").is_file())
                     self.assertTrue((installed / "readme/README_zh_Hans.md").is_file())
 
+    def test_acemusic_release_contains_one_versioned_archive_and_checksum(self):
+        repository = "https://github.com/AceDataCloud/LibreChatPlugins"
+        plugin_name = "acemusic-by-acedatacloud"
+        with tempfile.TemporaryDirectory() as temporary:
+            output = Path(temporary)
+            archive, = packer.build_packages(output, service_slug="acemusic")
+            self.assertEqual(archive.name, f"{plugin_name}-0.1.1.zip")
+            self.assertEqual({path.name for path in output.iterdir()}, {archive.name, "SHA256SUMS"})
+            digest = hashlib.sha256(archive.read_bytes()).hexdigest()
+            self.assertEqual((output / "SHA256SUMS").read_text(), f"{digest}  {archive.name}\n")
+            with zipfile.ZipFile(archive) as bundle:
+                manifest = json.loads(bundle.read(f"{plugin_name}/plugin.json"))
+                self.assertEqual(manifest["version"], "0.1.1")
+                guide = bundle.read(f"{plugin_name}/GUIDE.md").decode()
+                self.assertIn(f"{repository}/tree/v0.1.1/plugins/acemusic", guide)
+                self.assertIn(f"{repository}/releases/tag/v0.1.0", guide)
+
     def test_builds_are_reproducible_and_checksums_match(self):
-        import hashlib
         with tempfile.TemporaryDirectory() as first, tempfile.TemporaryDirectory() as second:
             left = packer.build_packages(first)
             right = packer.build_packages(second)
@@ -60,3 +77,27 @@ class PackageTests(unittest.TestCase):
             for line in (Path(first) / "SHA256SUMS").read_text().splitlines():
                 expected, filename = line.split("  ", 1)
                 self.assertEqual(hashlib.sha256((Path(first) / filename).read_bytes()).hexdigest(), expected)
+
+    def test_media_and_search_candidates_keep_independent_artwork_and_skills(self):
+        expected = {"veo", "google-search", "seedream", "wan"}
+        icons = set()
+        with tempfile.TemporaryDirectory() as output:
+            archives = packer.build_packages(output)
+            for archive in archives:
+                service, _, version = archive.stem.partition("-by-acedatacloud-")
+                if service not in expected:
+                    continue
+                with self.subTest(service=service), zipfile.ZipFile(archive) as bundle:
+                    identifier = f"{service}-by-acedatacloud"
+                    self.assertEqual(version, "0.1.2")
+                    artwork = bundle.read(f"{identifier}/assets/product-art.png")
+                    self.assertTrue(artwork.startswith(b"\x89PNG\r\n\x1a\n"))
+                    icons.add(artwork)
+                    skill = bundle.read(f"{identifier}/skills/{identifier}/SKILL.md").decode()
+                    self.assertIn(f"\nname: {identifier}\n", skill)
+                    if service == "google-search":
+                        self.assertIn("serp_google_search", skill)
+                        self.assertNotIn("get_task", skill)
+                    else:
+                        self.assertIn(f"{service}_get_task", skill)
+        self.assertEqual(len(icons), len(expected))

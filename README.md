@@ -17,7 +17,7 @@ The [official LibreChat Agent Plugins guide](https://www.librechat.ai/docs/featu
 | [GPT Image by Ace Data Cloud](plugins/gpt-image) | `gpt-image-by-acedatacloud` | [OpenAIMCP](https://github.com/AceDataCloud/OpenAIMCP) |
 | [Nano Banana by Ace Data Cloud](plugins/nano-banana) | `nano-banana-by-acedatacloud` | [NanoBananaMCP](https://github.com/AceDataCloud/NanoBananaMCP) |
 
-ACE Music is available from the source checkout using `python3 scripts/install.py acemusic --plugin-dir /path/to/LibreChat/plugin`.
+Look for the independent `acemusic-by-acedatacloud-0.1.1.zip` and its checksum on [GitHub Releases](https://github.com/AceDataCloud/LibreChatPlugins/releases). To install ACE Music from a source checkout containing `plugins/acemusic`, run `python3 scripts/install.py acemusic --plugin-dir /path/to/LibreChat/plugin`.
 
 For the five previously released packages, download one service ZIP from [release v0.1.0](https://github.com/AceDataCloud/LibreChatPlugins/releases/tag/v0.1.0). Verify its hash with `SHA256SUMS`, then extract its single service directory into the administrator-controlled LibreChat `plugin/` directory. Each ZIP includes its own license, English/Chinese guides, privacy note and screenshots. Preserve existing plugin/data directories; do not overwrite an existing installation.
 
@@ -29,9 +29,15 @@ cd LibreChatPlugins
 python3 scripts/install.py suno --plugin-dir /path/to/LibreChat/plugin
 ```
 
-Replace `suno` with another service slug to install it separately. The installer refuses to overwrite an existing package. For Docker, the chosen plugin directory must be visible at `/app/plugin` (merge a read-only volume into your existing override; retain all existing mounts). LibreChat loads each immediate child at startup. Restart that instance after installation. No hooks, shell commands or embedded credentials are included in a package. `DEPLOYMENT_PLUGINS_DIR` can select another operator-controlled directory.
+The `v0.1.0` source checkout accepts `suno`, `seedance`, `happyhorse`, `gpt-image` and `nano-banana`. The installer refuses to overwrite an existing package. For Docker, the chosen plugin directory must be visible at `/app/plugin` (merge a read-only volume into your existing override; retain all existing mounts). LibreChat loads each immediate child at startup. Restart that instance after installation. No hooks, shell commands or embedded credentials are included in a package. `DEPLOYMENT_PLUGINS_DIR` can select another operator-controlled directory.
 
 This requires a LibreChat version implementing [Agent Plugins](https://www.librechat.ai/docs/features/agent_plugins); the format is experimental. A successful archive copy does not prove the current released host supports it. Upstream parser validation and runtime installation are separate evidence.
+
+## Additional product candidates
+
+Veo, Google Search, Seedream, and Wan have their own author candidate folders and v0.1.2 manifests. From a reviewed checkout, use `python3 scripts/install.py <service-slug> --plugin-dir /path/to/LibreChat/plugin`. The four slugs are `veo`, `google-search`, `seedream`, and `wan`.
+
+Google Search returns results directly. The three media plugins retain the original task ID for lookup. Each package includes its own product artwork, Skill, and hosted MCP endpoint. Follow the author's release page for future published ZIPs. [LibreChat Agent Plugins](https://www.librechat.ai/docs/features/agent_plugins) · [GitHub Releases](https://github.com/AceDataCloud/LibreChatPlugins/releases)
 
 ### Upgrade an installed service
 
@@ -41,7 +47,7 @@ Extract the replacement into the original service directory and keep the separat
 
 ## 2. Register/sign in and check service access
 
-Open [Ace Data Cloud → Applications](https://platform.acedata.cloud/console/applications?utm_source=librechat&utm_medium=referral&utm_campaign=evergreen&utm_content=plugins_readme_api_key). Register or sign in. Find **General application**; if absent, choose **Initialize General Application**. Review the selected service, current prices and balance. A General key accesses services your account is entitled to use; a service-specific key is limited to that service.
+Open [Ace Data Cloud → Applications](https://platform.acedata.cloud/console/applications?utm_source=librechat&utm_medium=referral&utm_campaign=evergreen&utm_content=plugins_readme_api_key). Register or sign in. Find **General application**. Review the selected service, current prices and balance. A General key accesses services your account is entitled to use; a service-specific key is limited to that service.
 
 To copy a key, use the application card. To create a separately revocable LibreChat key, use **Keys / Manage Keys → Create**. Check expiration, usage limit and allowed APIs, including both generation and task lookup for an asynchronous service.
 

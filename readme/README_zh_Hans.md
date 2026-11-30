@@ -1,6 +1,6 @@
 # LibreChat：Ace Data Cloud 单服务插件图文上手
 
-ACE Music 源码包位于 [plugins/acemusic](../plugins/acemusic)。在包含该目录的仓库版本运行 `python3 scripts/install.py acemusic --plugin-dir /path/to/LibreChat/plugin`，重启实例后通过 ACE Music MCP 登录自己的账户。
+在 [GitHub Releases](https://github.com/AceDataCloud/LibreChatPlugins/releases) 查找 ACE Music 独立包 `acemusic-by-acedatacloud-0.1.1.zip` 及其校验和。也可在包含 [plugins/acemusic](../plugins/acemusic) 的源码版本运行 `python3 scripts/install.py acemusic --plugin-dir /path/to/LibreChat/plugin`，重启实例后通过 ACE Music MCP 登录自己的账户。
 
 Suno、Seedance、HappyHorse、GPT Image、Nano Banana 分别提供一个原生 Agent Plugin，品牌名在前、明确标注由 Ace Data Cloud 提供。不是第三方服务商或 LibreChat 官方出品。主源码复用已有 MCP，不复制生成/计费逻辑。
 
@@ -22,7 +22,7 @@ python3 scripts/install.py suno --plugin-dir /path/to/LibreChat/plugin
 
 ## 2. 注册、登录并获取正确 Key
 
-打开 [Ace Applications](https://platform.acedata.cloud/console/applications?utm_source=librechat&utm_medium=referral&utm_campaign=evergreen&utm_content=plugins_zh_api_key)，注册或登录。找到 **General application**；没有时点击 **Initialize General Application**。检查服务权限、[当前价格](https://platform.acedata.cloud/models?utm_source=librechat&utm_medium=referral&utm_campaign=evergreen&utm_content=plugins_zh_pricing)与余额。
+打开 [Ace Applications](https://platform.acedata.cloud/console/applications?utm_source=librechat&utm_medium=referral&utm_campaign=evergreen&utm_content=plugins_zh_api_key)，注册或登录。找到 **General application**。检查服务权限、[当前价格](https://platform.acedata.cloud/models?utm_source=librechat&utm_medium=referral&utm_campaign=evergreen&utm_content=plugins_zh_pricing)与余额。
 
 在应用卡片复制现有 API Key，或 **Keys / Manage Keys → Create** 为 LibreChat 创建独立 Key。按需设置过期、额度与 Allowed APIs；异步流程需包含生成和任务查询 API。
 
