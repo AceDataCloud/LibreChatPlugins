@@ -36,7 +36,8 @@ function upstream(name) {
     assert.equal(config.servers[0].options.url, `https://${service.host}.mcp.acedata.cloud/mcp`);
     assert.equal(config.servers[0].options.headers, undefined);
     const skill = fs.readFileSync(path.join(dir,'skills',manifest.manifest.name,'SKILL.md'),'utf8');
-    assert.ok(skill.includes(service.task));
+    const readTool = service.task ?? service.query;
+    assert.ok(readTool && skill.includes(readTool));
     console.log('PASS native manifest/MCP parser:', service.slug);
   }
   console.log('No network, OAuth, model or media request was made. Actual LibreChat install remains separate.');

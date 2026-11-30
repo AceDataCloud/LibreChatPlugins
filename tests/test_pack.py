@@ -60,3 +60,27 @@ class PackageTests(unittest.TestCase):
             for line in (Path(first) / "SHA256SUMS").read_text().splitlines():
                 expected, filename = line.split("  ", 1)
                 self.assertEqual(hashlib.sha256((Path(first) / filename).read_bytes()).hexdigest(), expected)
+
+    def test_media_and_search_candidates_keep_independent_artwork_and_skills(self):
+        expected = {"veo", "google-search", "seedream", "wan"}
+        icons = set()
+        with tempfile.TemporaryDirectory() as output:
+            archives = packer.build_packages(output)
+            for archive in archives:
+                service, _, version = archive.stem.partition("-by-acedatacloud-")
+                if service not in expected:
+                    continue
+                with self.subTest(service=service), zipfile.ZipFile(archive) as bundle:
+                    identifier = f"{service}-by-acedatacloud"
+                    self.assertEqual(version, "0.1.2")
+                    artwork = bundle.read(f"{identifier}/assets/product-art.png")
+                    self.assertTrue(artwork.startswith(b"\x89PNG\r\n\x1a\n"))
+                    icons.add(artwork)
+                    skill = bundle.read(f"{identifier}/skills/{identifier}/SKILL.md").decode()
+                    self.assertIn(f"\nname: {identifier}\n", skill)
+                    if service == "google-search":
+                        self.assertIn("serp_google_search", skill)
+                        self.assertNotIn("get_task", skill)
+                    else:
+                        self.assertIn(f"{service}_get_task", skill)
+        self.assertEqual(len(icons), len(expected))

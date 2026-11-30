@@ -91,5 +91,64 @@
       "lyrics",
       "audio"
     ]
+  },
+  {
+    "slug": "veo",
+    "name": "Veo",
+    "host": "veo",
+    "task": "veo_get_task",
+    "generate": "veo_text_to_video",
+    "repo": "VeoMCP",
+    "package": "mcp-veo",
+    "category": "video",
+    "terms": [
+      "veo",
+      "video",
+      "image-to-video"
+    ]
+  },
+  {
+    "slug": "google-search",
+    "name": "Google Search",
+    "host": "serp",
+    "query": "serp_google_search",
+    "repo": "SerpMCP",
+    "package": "mcp-serp",
+    "category": "search",
+    "terms": [
+      "google search",
+      "serp",
+      "web search"
+    ]
+  },
+  {
+    "slug": "seedream",
+    "name": "Seedream",
+    "host": "seedream",
+    "task": "seedream_get_task",
+    "generate": "seedream_generate_image",
+    "repo": "SeedreamMCP",
+    "package": "mcp-seedream-pro",
+    "category": "image",
+    "terms": [
+      "seedream",
+      "image generation",
+      "image editing"
+    ]
+  },
+  {
+    "slug": "wan",
+    "name": "Wan",
+    "host": "wan",
+    "task": "wan_get_task",
+    "generate": "wan_generate_video",
+    "repo": "WanMCP",
+    "package": "mcp-wan",
+    "category": "video",
+    "terms": [
+      "wan",
+      "video",
+      "video generation"
+    ]
   }
 ]

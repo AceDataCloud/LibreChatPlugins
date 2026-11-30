@@ -1,0 +1,9 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "wan-by-acedatacloud": {
+      "type": "streamable-http",
+      "url": "https://wan.mcp.acedata.cloud/mcp"
+    }
+  }
+}
