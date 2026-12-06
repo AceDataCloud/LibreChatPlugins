@@ -63,9 +63,9 @@ class PackageTests(unittest.TestCase):
             self.assertEqual((output / "SHA256SUMS").read_text(), f"{digest}  {archive.name}\n")
             with zipfile.ZipFile(archive) as bundle:
                 manifest = json.loads(bundle.read(f"{plugin_name}/plugin.json"))
-                self.assertEqual(manifest["version"], "0.1.1")
+                self.assertEqual(manifest["version"], expected_version)
                 guide = bundle.read(f"{plugin_name}/GUIDE.md").decode()
-                self.assertIn(f"{repository}/tree/v0.1.1/plugins/acemusic", guide)
+                self.assertIn(f"{repository}/tree/v{expected_version}/plugins/acemusic", guide)
                 self.assertIn(f"{repository}/releases/tag/v0.1.0", guide)
 
     def test_builds_are_reproducible_and_checksums_match(self):
