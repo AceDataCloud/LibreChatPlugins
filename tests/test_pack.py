@@ -89,7 +89,8 @@ class PackageTests(unittest.TestCase):
                     continue
                 with self.subTest(service=service), zipfile.ZipFile(archive) as bundle:
                     identifier = f"{service}-by-acedatacloud"
-                    self.assertEqual(version, "0.1.2")
+                    manifest = json.loads((ROOT / "plugins" / service / "plugin.json").read_text())
+                    self.assertEqual(version, manifest["version"])
                     artwork = bundle.read(f"{identifier}/assets/product-art.png")
                     self.assertTrue(artwork.startswith(b"\x89PNG\r\n\x1a\n"))
                     icons.add(artwork)
