@@ -56,15 +56,16 @@ class PackageTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             output = Path(temporary)
             archive, = packer.build_packages(output, service_slug="acemusic")
-            self.assertEqual(archive.name, f"{plugin_name}-0.1.1.zip")
+            expected_version = json.loads((ROOT / "plugins/acemusic/plugin.json").read_text())["version"]
+            self.assertEqual(archive.name, f"{plugin_name}-{expected_version}.zip")
             self.assertEqual({path.name for path in output.iterdir()}, {archive.name, "SHA256SUMS"})
             digest = hashlib.sha256(archive.read_bytes()).hexdigest()
             self.assertEqual((output / "SHA256SUMS").read_text(), f"{digest}  {archive.name}\n")
             with zipfile.ZipFile(archive) as bundle:
                 manifest = json.loads(bundle.read(f"{plugin_name}/plugin.json"))
-                self.assertEqual(manifest["version"], "0.1.1")
+                self.assertEqual(manifest["version"], expected_version)
                 guide = bundle.read(f"{plugin_name}/GUIDE.md").decode()
-                self.assertIn(f"{repository}/tree/v0.1.1/plugins/acemusic", guide)
+                self.assertIn(f"{repository}/tree/v{expected_version}/plugins/acemusic", guide)
                 self.assertIn(f"{repository}/releases/tag/v0.1.0", guide)
 
     def test_builds_are_reproducible_and_checksums_match(self):
@@ -89,7 +90,8 @@ class PackageTests(unittest.TestCase):
                     continue
                 with self.subTest(service=service), zipfile.ZipFile(archive) as bundle:
                     identifier = f"{service}-by-acedatacloud"
-                    self.assertEqual(version, "0.1.2")
+                    manifest = json.loads((ROOT / "plugins" / service / "plugin.json").read_text())
+                    self.assertEqual(version, manifest["version"])
                     artwork = bundle.read(f"{identifier}/assets/product-art.png")
                     self.assertTrue(artwork.startswith(b"\x89PNG\r\n\x1a\n"))
                     icons.add(artwork)
