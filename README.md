@@ -53,9 +53,7 @@ To copy a key, use the application card. To create a separately revocable LibreC
 
 ![Copy an API key or open Manage Keys](assets/tutorial/get-api-key-en.png)
 
-![Create a dedicated key with optional restrictions](assets/tutorial/create-api-key-en.png)
-
-These real Ace Console screenshots are reused from the Dify onboarding guide, pinned in [image sources](assets/tutorial/source.json). Keys are redacted. Account trial credit is whatever your current account displays; installation does not include a credit grant.
+This Ace Console screenshot is reused from the Dify onboarding guide, pinned in [image sources](assets/tutorial/source.json). Keys are redacted. Account trial credit is whatever your current account displays; installation does not include a credit grant.
 
 ## 3. Connect the service inside LibreChat
 

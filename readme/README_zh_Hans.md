@@ -28,8 +28,6 @@ python3 scripts/install.py suno --plugin-dir /path/to/LibreChat/plugin
 
 ![复制应用 Key 或管理密钥](../assets/tutorial/get-api-key-en.png)
 
-![创建独立 Key 与可选限制](../assets/tutorial/create-api-key-en.png)
-
 以上是真实 Ace 控制台截图，密钥已遮挡；沿用 [固定来源](../assets/tutorial/source.json)，不是 LibreChat 调用截图。免费试用额度以账户显示为准，不保证赠送。
 
 ## 3. 在 LibreChat 授权
