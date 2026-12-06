@@ -56,7 +56,8 @@ class PackageTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             output = Path(temporary)
             archive, = packer.build_packages(output, service_slug="acemusic")
-            self.assertEqual(archive.name, f"{plugin_name}-0.1.1.zip")
+            expected_version = json.loads((ROOT / "plugins/acemusic/plugin.json").read_text())["version"]
+            self.assertEqual(archive.name, f"{plugin_name}-{expected_version}.zip")
             self.assertEqual({path.name for path in output.iterdir()}, {archive.name, "SHA256SUMS"})
             digest = hashlib.sha256(archive.read_bytes()).hexdigest()
             self.assertEqual((output / "SHA256SUMS").read_text(), f"{digest}  {archive.name}\n")
