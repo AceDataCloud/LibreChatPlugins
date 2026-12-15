@@ -1,5 +1,7 @@
 # Suno by Ace Data Cloud for LibreChat
 
+Pass `chirp-v6.1` or `chirp-v6.1-wild` as `model` to `suno_generate_music`. Use `suno_list_models` to inspect the available models.
+
 Independent native Agent Plugin for Suno music tools. Provided by **Ace Data Cloud**, not the Suno publisher or LibreChat maintainers.
 
 [English illustrated guide](../../README.md) · [中文图文安装](../../readme/README_zh_Hans.md)
