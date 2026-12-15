@@ -1,4 +1,7 @@
 ---
+
+Pass `chirp-v6.1` or `chirp-v6.1-wild` as `model` to `suno_generate_music`. Use `suno_list_models` to inspect the available models.
+
 name: suno-by-acedatacloud
 description: Use Suno via Ace Data Cloud for music requests and for retrieving an existing task. Applies when the user asks for suno, music; not an official Suno integration.
 ---
